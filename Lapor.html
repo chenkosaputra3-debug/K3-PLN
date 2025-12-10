@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Profil Perusahaan - PLN Corporate Safety</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+    <style>
+    body { font-family: 'Inter', sans-serif; background-color: #052c57; overflow-x: hidden; }
+    
+    .text-pln-yellow { color: #FBD107; }
+    .nav-link:hover { color: #FBD107; transition: 0.3s; }
+
+    /* --- HEADER AREA --- */
+    .header-dynamic {
+        position: relative;
+        background-color: #e7eaee55; 
+        background: 
+            linear-gradient(to bottom, rgba(5, 44, 87, 0.85) 0%, rgba(5, 44, 87, 0.7) 50%, #052c57 100%),
+            url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=1920&auto=format&fit=crop');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        overflow: hidden;
+        border-bottom: 1px solid rgba(251, 209, 7, 0.2);
+    }
+
+    .glow-effect {
+        position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%);
+        width: 60%; height: 60%; background: radial-gradient(circle, rgba(251, 209, 7, 0.15) 0%, transparent 60%);
+        filter: blur(80px); z-index: 0; pointer-events: none;
+    }
+
+    /* --- 3D SECTION & EFEK GLOW BARU (LEBIH TERANG) --- */
+    .scroll-trigger-area { 
+        height: 400vh; 
+        position: relative; 
+        background: #052c57; 
+        overflow: hidden; 
+    }
+
+    .ambient-light-container {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        pointer-events: none;
+        z-index: 0; /* Di paling belakang */
+    }
+
+    /* BOLA CAHAYA UTAMA */
+    .glow-blob {
+        position: absolute;
+        border-radius: 50%;
+        /* Blur dikurangi sedikit agar inti warna tetap tajam */
+        filter: blur(50px); 
+        opacity: 1; /* Full Opacity */
+        animation: floatGlow 8s infinite alternate ease-in-out;
+    }
+
+    /* CAHAYA KUNING (KIRI TENGAH) - SAYA BUAT SANGAT TERANG */
+    .glow-yellow {
+        width: 700px; height: 700px;
+        /* Warna Kuning Solid di tengah, memudar ke transparan */
+        background: radial-gradient(circle, #FFD700 0%, rgba(251, 209, 7, 0.3) 50%, transparent 70%);
+        top: 20%; left: -10%;
+        mix-blend-mode: screen; /* Agar menyatu terang dengan background */
+    }
+
+    /* CAHAYA BIRU MUDA (KANAN TENGAH) - SAYA BUAT CYAN */
+    .glow-blue {
+        width: 800px; height: 800px;
+        /* Warna Cyan terang di tengah */
+        background: radial-gradient(circle, #00FFFF 0%, rgba(0, 198, 255, 0.3) 50%, transparent 70%);
+        bottom: 10%; right: -10%;
+        mix-blend-mode: screen;
+        animation-delay: -4s;
+    }
+
+    /* CAHAYA MERAH/ORANGE KECIL (TAMBAHAN BIAR RAMAI) */
+    .glow-orange {
+        width: 400px; height: 400px;
+        background: radial-gradient(circle, #FF4500 0%, rgba(255, 69, 0, 0.3) 50%, transparent 70%);
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        mix-blend-mode: screen;
+        animation: pulseCenter 6s infinite alternate;
+    }
+
+    @keyframes floatGlow {
+        0% { transform: translate(0, 0); }
+        100% { transform: translate(50px, 50px); }
+    }
+
+    @keyframes pulseCenter {
+        0% { transform: translate(-50%, -50%) scale(1); opacity: 0.4; }
+        100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0.8; }
+    }
+
+    .sticky-wrapper {
+        position: sticky; top: 0; height: 100vh; width: 100%;
+        display: flex; align-items: center; justify-content: center; overflow: hidden;
+        z-index: 10;
+    }
+
+    /* --- TEXT OVERLAY --- */
+    .text-overlay {
+        position: absolute; top: 50%; left: 10%; transform: translateY(-50%); width: 380px; opacity: 0;
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out; z-index: 20;
+        background: rgba(5, 44, 87, 0.6); backdrop-filter: blur(20px); /* Blur kaca lebih kuat */
+        border-left: 5px solid #FBD107; padding: 30px; border-radius: 0 15px 15px 0;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.5); color: white; border-top: 1px solid rgba(255,255,255,0.2);
+    }
+    .text-overlay.active { opacity: 1; transform: translateY(-50%) translateY(0); }
+    
+    .custom-shape-divider-bottom {
+        position: absolute; bottom: -1px; left: 0; width: 100%;
+        overflow: hidden; line-height: 0; transform: rotate(180deg); z-index: 2;
+    }
+    .custom-shape-divider-bottom svg { position: relative; display: block; width: calc(100% + 1.3px); height: 80px; }
+    .custom-shape-divider-bottom .shape-fill { fill: #052c57; opacity: 1; }
+</style>
+</head>
+<body>
+
+    <nav class="bg-[#052c57]/90 backdrop-blur-md text-white sticky top-0 z-50 shadow-2xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-20">
+            <a href="index.html" class="flex items-center gap-3 text-xl font-bold">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Logo_PLN.svg" class="h-8" alt="Logo"> CSMS
+            </a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-wide">
+                <a href="index.html" class="nav-link">Beranda</a>
+                <a href="profil.html" class="text-[#FBD107] font-bold border-b-2 border-[#FBD107]">Profil</a>
+                <a href="sop.html" class="nav-link">15 SOP</a>
+                <a href="berita.html" class="nav-link">Sejarah</a>
+                <a href="tim.html" class="nav-link">Tim Kami</a>
+            </div>
+            <a href="lapor.html" class="bg-[#FBD107] text-black px-6 py-2 rounded-full font-bold hover:bg-white transition">Lapor Bahaya</a>
+        </div>
+    </nav>
+
+    <div class="py-32 text-center header-dynamic text-white relative z-10">
+        <div class="glow-effect"></div>
+        <div class="relative z-10 px-4">
+            <div class="inline-block px-4 py-1 mb-4 rounded-full bg-blue-900/50 border border-blue-400/30 text-blue-200 text-xs font-bold tracking-widest uppercase backdrop-blur-sm">
+                PT PLN (Persero)
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight drop-shadow-2xl">
+                Tulang Punggung <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#FBD107] to-yellow-200">Energi Nusantara</span>
+            </h1>
+            <p class="text-blue-100 max-w-2xl mx-auto text-lg font-light leading-relaxed mb-10 drop-shadow-md">
+                Menerangi Indonesia dengan infrastruktur kelistrikan yang andal, berbudaya K3, dan berkelanjutan demi masa depan bangsa.
+            </p>
+        </div>
+        <div class="custom-shape-divider-bottom">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </div>
+
+    <div class="scroll-trigger-area" id="triggerArea">
+        
+        <div class="ambient-light-container">
+            <div class="glow-blob glow-yellow"></div>
+            <div class="glow-blob glow-blue"></div>
+        </div>
+
+        <div class="sticky-wrapper">
+            
+            <model-viewer 
+                id="pln-model"
+                src="tower.glb" 
+                alt="Infrastruktur PLN"
+                loading="eager"
+                disable-zoom
+                disable-pan
+                camera-controls="false"
+                shadow-intensity="2" 
+                environment-image="neutral"
+                scale="5 5 5"
+                camera-orbit="20deg 80deg 100%"
+                field-of-view="25deg"
+                style="width: 100%; height: 90vh;">
+            </model-viewer>
+
+            <div class="text-overlay" id="text1">
+                <div class="text-[#FBD107] font-bold text-sm tracking-widest mb-2">INFRASTRUKTUR NUSANTARA</div>
+                <h2 class="text-3xl font-bold text-white mb-3">Jaringan Transmisi</h2>
+                <p class="text-gray-200 text-sm leading-relaxed">
+                    Mengelola lebih dari <strong>70.000 kms</strong> sirkuit jaringan transmisi yang membentang dari Sabang hingga Merauke.
+                </p>
+            </div>
+
+            <div class="text-overlay" id="text2" style="left: auto; right: 10%; text-align: right; border-left: none; border-right: 5px solid #FBD107; border-radius: 15px 0 0 15px;">
+                <div class="text-[#FBD107] font-bold text-sm tracking-widest mb-2">DIGITALISASI</div>
+                <h2 class="text-3xl font-bold text-white mb-3">Smart Grid System</h2>
+                <p class="text-gray-200 text-sm leading-relaxed">
+                    Penerapan teknologi jaringan cerdas (Smart Grid) untuk efisiensi distribusi energi nasional yang lebih akurat.
+                </p>
+            </div>
+
+            <div class="text-overlay" id="text3">
+                <div class="text-[#FBD107] font-bold text-sm tracking-widest mb-2">MASA DEPAN</div>
+                <h2 class="text-3xl font-bold text-green-400 mb-3">Green Energy 2060</h2>
+                <p class="text-gray-200 text-sm leading-relaxed">
+                    Berkomitmen penuh memimpin transisi energi menuju <strong>Net Zero Emission</strong> pada tahun 2060.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="py-20 bg-[#052c57] text-white text-center relative z-20 border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12">Melayani Negeri Sepenuh Hati</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+                <div class="p-6 border border-white/10 bg-white/5 rounded-xl hover:bg-blue-900/30 transition group backdrop-blur-sm">
+                    <i class="fas fa-users text-4xl text-[#FBD107] mb-4 group-hover:scale-110 transition"></i>
+                    <h3 class="text-3xl font-bold">85 Juta+</h3>
+                    <p class="text-sm opacity-60 mt-2">Pelanggan Setia</p>
+                </div>
+                <div class="p-6 border border-white/10 bg-white/5 rounded-xl hover:bg-blue-900/30 transition group backdrop-blur-sm">
+                    <i class="fas fa-bolt text-4xl text-[#FBD107] mb-4 group-hover:scale-110 transition"></i>
+                    <h3 class="text-3xl font-bold">69 GW</h3>
+                    <p class="text-sm opacity-60 mt-2">Kapasitas Pembangkit</p>
+                </div>
+                <div class="p-6 border border-white/10 bg-white/5 rounded-xl hover:bg-blue-900/30 transition group backdrop-blur-sm">
+                    <i class="fas fa-network-wired text-4xl text-[#FBD107] mb-4 group-hover:scale-110 transition"></i>
+                    <h3 class="text-3xl font-bold">99.9%</h3>
+                    <p class="text-sm opacity-60 mt-2">Rasio Elektrifikasi</p>
+                </div>
+                <div class="p-6 border border-white/10 bg-white/5 rounded-xl hover:bg-blue-900/30 transition group backdrop-blur-sm">
+                    <i class="fas fa-leaf text-4xl text-green-400 mb-4 group-hover:scale-110 transition"></i>
+                    <h3 class="text-3xl font-bold">12.6%</h3>
+                    <p class="text-sm opacity-60 mt-2">Bauran EBT</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-[#042345] border-t border-white/10 py-8 text-center text-gray-400 text-sm">
+        &copy; 2025 PT PLN (Persero). Corporate Safety Management System.
+    </footer>
+
+    <script>
+        const container = document.getElementById('triggerArea');
+        const model = document.getElementById('pln-model');
+        const text1 = document.getElementById('text1');
+        const text2 = document.getElementById('text2');
+        const text3 = document.getElementById('text3');
+
+        const updateOnScroll = () => {
+            if (!container || !model) return;
+            const rect = container.getBoundingClientRect();
+            const viewHeight = window.innerHeight;
+            let scrollProgress = -rect.top / (rect.height - viewHeight);
+            scrollProgress = Math.max(0, Math.min(1, scrollProgress));
+
+            // Rotasi Model
+            const theta = (scrollProgress * 360) + 20; 
+            const phi = 80 - (Math.sin(scrollProgress * Math.PI) * 5);
+            model.cameraOrbit = `${theta}deg ${phi}deg 100%`;
+
+            // Tampilkan Teks Sesuai Scroll
+            text1.classList.remove('active'); text2.classList.remove('active'); text3.classList.remove('active');
+            if (scrollProgress > 0.1 && scrollProgress < 0.35) { text1.classList.add('active'); } 
+            else if (scrollProgress > 0.45 && scrollProgress < 0.65) { text2.classList.add('active'); } 
+            else if (scrollProgress > 0.75 && scrollProgress < 0.95) { text3.classList.add('active'); }
+        };
+        window.addEventListener('scroll', updateOnScroll);
+        window.addEventListener('resize', updateOnScroll);
+    </script>
+
+</body>
+</html>

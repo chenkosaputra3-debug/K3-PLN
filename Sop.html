@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>15 Kebijakan K3L - PLN Corporate Safety</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. GLOBAL & BACKGROUND --- */
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f4f7f9;
+            /* Pattern Halus */
+            background-image: radial-gradient(#052c57 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+            overflow-x: hidden;
+        }
+
+        .grid-container-relative {
+            position: relative;
+            padding-top: 4rem;
+            padding-bottom: 8rem;
+        }
+
+        /* --- 2. STYLING KARTU (Sama seperti request sebelumnya) --- */
+        .sop-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(5, 44, 87, 0.1); 
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            z-index: 10;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .sop-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: #FBD107;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .bg-number {
+            position: absolute;
+            right: -10px; bottom: -25px;
+            font-size: 6rem;
+            font-weight: 900;
+            color: rgba(5, 44, 87, 0.04);
+            transition: 0.3s;
+            z-index: 0;
+            user-select: none;
+        }
+
+        .card-content { position: relative; z-index: 10; }
+
+        .card-icon-wrapper {
+            width: 48px; height: 48px;
+            background: #f0f7ff;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 16px;
+            color: #052c57;
+            font-size: 1.25rem;
+            transition: 0.3s;
+        }
+        
+        .badge-sop {
+            transition: 0.3s;
+            background: #f8fafc;
+        }
+
+        /* --- HOVER EFFECTS (BIRU) --- */
+        .sop-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(5, 44, 87, 0.5);
+            border-color: #FBD107;
+            background: #052c57; 
+        }
+
+        .sop-card:hover::before { transform: scaleX(1); }
+
+        .sop-card:hover .card-icon-wrapper {
+            background: rgba(255,255,255,0.05); 
+            color: #FBD107; 
+            transform: rotateY(180deg) scale(1.1);
+            border: 1px solid rgba(251, 209, 7, 0.3);
+        }
+
+        .sop-card:hover .bg-number {
+            color: rgba(255, 255, 255, 0.08);
+            transform: scale(1.1) rotate(-10deg);
+        }
+
+        /* Teks berubah warna saat hover */
+        .sop-card:hover h3 { color: #ffffff !important; }
+        .sop-card:hover p { color: rgba(255, 255, 255, 0.8) !important; }
+        .sop-card:hover .badge-sop {
+            color: #FBD107 !important;
+            border-color: rgba(251, 209, 7, 0.5) !important;
+            background: rgba(255, 255, 255, 0.05) !important;
+        }
+
+        /* Navbar & Modal */
+        .nav-link:hover { color: #FBD107; transition: 0.3s; }
+        #modalOverlay { transition: opacity 0.3s ease; }
+        #modalContent { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        
+        /* Shape Pemisah Header Biru */
+        .custom-shape-divider-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+        .custom-shape-divider-bottom svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 50px;
+        }
+        .custom-shape-divider-bottom .shape-fill {
+            fill: #f4f7f9; /* Warna background body */
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="bg-[#052c57] text-white sticky top-0 z-50 shadow-xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-20">
+            <a href="index.html" class="flex items-center gap-3 text-xl font-bold">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Logo_PLN.svg" class="h-8" alt="Logo"> CSMS
+            </a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-wide">
+                <a href="index.html" class="nav-link">Beranda</a>
+                <a href="profil.html" class="nav-link">Profil</a>
+                <a href="sop.html" class="text-[#FBD107] font-bold border-b-2 border-[#FBD107]">15 SOP</a>
+                <a href="berita.html" class="nav-link">Sejarah</a>
+                <a href="tim.html" class="nav-link">Tim Kami</a>
+            </div>
+            <a href="lapor.html" class="bg-[#FBD107] text-black px-6 py-2 rounded-full font-bold hover:bg-white transition">Lapor Bahaya</a>
+        </div>
+    </nav>
+
+    <div class="relative pt-16 pb-20 text-center bg-[#052c57] text-white z-20 shadow-2xl">
+        <div class="max-w-4xl mx-auto px-4 relative z-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight drop-shadow-lg">
+                15 Kebijakan & Komitmen <span class="text-[#FBD107]">K3L</span>
+            </h1>
+            <div class="h-1.5 w-24 bg-[#FBD107] mx-auto rounded-full mb-6 shadow-[0_0_15px_rgba(251,209,7,0.5)]"></div>
+            <p class="text-blue-100 max-w-2xl mx-auto text-base md:text-lg leading-relaxed font-light">
+                Pedoman keselamatan kerja terintegrasi untuk mewujudkan lingkungan kerja yang aman, sehat, dan produktif.
+            </p>
+        </div>
+        
+        <div class="custom-shape-divider-bottom">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 grid-container-relative">
+
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 relative z-10">
+
+            <div class="sop-card group cursor-pointer" onclick="openModal(this)"
+                 data-title="Berwawasan Lingkungan" data-icon="fa-hand-holding-heart"
+                 data-desc="Kami berkomitmen menjalankan kegiatan usaha yang aman, sehat, dan berwawasan lingkungan. Setiap proyek harus memiliki AMDAL yang jelas.">
+                <span class="bg-number">01</span>
+                <div class="card-content">
+                    <div class="flex justify-between items-start">
+                        <div class="card-icon-wrapper"><i class="fas fa-hand-holding-heart"></i></div>
+                        <span class="badge-sop text-[10px] font-bold text-gray-400 border px-2 py-1 rounded">SOP-01</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-[#052c57] mb-2 transition">Berwawasan Lingkungan</h3>
+                    <p class="text-xs text-gray-500 transition">Menjalankan kegiatan aman sesuai tata nilai AKHLAK.</p>
+                </div>
+            </div>
+
+            <div class="sop-card group cursor-pointer" onclick="openModal(this)"
+                 data-title="Prioritas Jiwa" data-icon="fa-heartbeat"
+                 data-desc="Tidak ada yang lebih penting dari jiwa manusia. Keselamatan nyawa pekerja dan masyarakat adalah prioritas mutlak.">
+                <span class="bg-number">02</span>
+                <div class="card-content">
+                    <div class="flex justify-between items-start">
+                        <div class="card-icon-wrapper"><i class="fas fa-heartbeat"></i></div>
+                        <span class="badge-sop text-[10px] font-bold text-gray-400 border px-2 py-1 rounded">SOP-02</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-[#052c57] mb-2 transition">Prioritas Jiwa</h3>
+                    <p class="text-xs text-gray-500 transition">Nyawa di atas aset. Keselamatan adalah mutlak.</p>
+                </div>
+            </div>
+
+            <div class="sop-card group cursor-pointer" onclick="openModal(this)"
+                 data-title="Utamakan K3L" data-icon="fa-exclamation-circle"
+                 data-desc="Menjadikan aspek K3L sebagai pertimbangan utama dalam setiap pengambilan keputusan.">
+                <span class="bg-number">03</span>
+                <div class="card-content">
+                    <div class="flex justify-between items-start">
+                        <div class="card-icon-wrapper"><i class="fas fa-exclamation-circle"></i></div>
+                        <span class="badge-sop text-[10px] font-bold text-gray-400 border px-2 py-1 rounded">SOP-03</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-[#052c57] mb-2 transition">Utamakan K3L</h3>
+                    <p class="text-xs text-gray-500 transition">Pondasi setiap keputusan operasional.</p>
+                </div>
+            </div>
+
+            <div class="sop-card group cursor-pointer" onclick="openModal(this)"
+                 data-title="Patuh Regulasi" data-icon="fa-gavel"
+                 data-desc="Mematuhi seluruh peraturan perundang-undangan K3L (UU No. 1 Tahun 1970, PP 50 Tahun 2012).">
+                <span class="bg-number">04</span>
+                <div class="card-content">
+                    <div class="flex justify-between items-start">
+                        <div class="card-icon-wrapper"><i class="fas fa-gavel"></i></div>
+                        <span class="badge-sop text-[10px] font-bold text-gray-400 border px-2 py-1 rounded">SOP-04</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-[#052c57] mb-2 transition">Patuh Regulasi</h3>
+                    <p class="text-xs text-gray-500 transition">Sesuai UU dan PP K3 yang berlaku.</p>
+                </div>
+            </div>
+
+            <div class="sop-card group cursor-pointer" onclick="openModal(this)"
+                 data-title="Continuous Improvement" data-icon="fa-chart-line"
+                 data-desc="Melakukan evaluasi berkala dan inovasi tiada henti terhadap sistem manajemen K3L.">
+                <span class="bg-number">05</span>
+                <div class="card-content">
+                    <div class="flex justify-between items-start">
+                        <div class="card-icon-wrapper"><i class="fas fa-chart-line"></i></div>
+                        <span class="badge-sop text-[10px] font-bold text-gray-400 border px-2 py-1 rounded">SOP-05</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-[#052c57] mb-2 transition">Perbaikan Berkala</h3>
+                    <p class="text-xs text-gray-500 transition">Evaluasi rutin & inovasi sistem.</p>
+                </div>
+            </div>
+
+            <div class="sop-card group cursor-pointer" onclick="openModal(this)"
+                 data-title="Kompetensi SDM" data-icon="fa-user-graduate"
+                 data-desc="Menjamin ketersediaan sumber daya dan sertifikasi kompetensi seluruh personel.">
+                <span class="bg-number">06</span>
+                <div class="card-content">
+                    <div class="flex justify-between items-start">
+                        <div class="card-icon-wrapper"><i class="fas fa-user-graduate"></i></div>
+                        <span class="badge-sop text-[10px] font-bold text-gray-400 border px-2 py-1 rounded">SOP-06</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-[#052c57] mb-2 transition">Kompetensi SDM</h3>
+                    <p class="text-xs text-gray-500 transition">Sertifikasi & Ketersediaan Alat.</p>
+                </div>
+            </div>
+
+            <div class="sop-card group cursor-pointer" onclick="openModal(this)"
+                 data-title="Awareness K3" data-icon="fa-bullhorn"
+                 data-desc="Membangun budaya sadar keselamatan bagi pegawai, mitra kerja, dan masyarakat umum.">
+                <span class="bg-number">07</span>
+                <div class="card-content">
+                    <div class="flex justify-between items-start">
+                        <div class="card-icon-wrapper"><i class="fas fa-bullhorn"></i></div>
+                        <span class="badge-sop text-[10px] font-bold text-gray-400 border px-2 py-1 rounded">SOP-07</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-[#052c57] mb-2 transition">Awareness K3</h3>
+                    <p class="text-xs text-gray-500 transition">Edukasi masyarakat & mitra kerja.</p>
+                </div>
+            </div>
+
+            <div class="sop-card group cursor-pointer" onclick="openModal(this)"
+                 data-title="Identifikasi Risiko" data-icon="fa-search"
+                 data-desc="Wajib melakukan IBPR (Identifikasi Bahaya dan Penilaian Risiko) sebelum memulai pekerjaan.">
+                <span class="bg-number">08</span>
+                <div class="card-content">
+                    <div class="flex justify-between items-start">
+                        <div class="card-icon-wrapper"><i class="fas fa-search"></i></div>
+                        <span class="badge-sop text-[10px] font-bold text-gray-400 border px-2 py-1 rounded">SOP-08</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-[#052c57] mb-2 transition">Identifikasi Risiko</h3>
+                    <p class="text-xs text-gray-500 transition">Pencegahan dini melalui IBPR.</p>
+                </div>
+            </div>
+
+            <div class="sop-card group cursor-pointer" onclick="openModal(this)"
+                 data-title="Standarisasi SMK3" data-icon="fa-certificate"
+                 data-desc="Menerapkan standar ISO 45001:2018 dan SMK3 PP 50/2012 secara konsisten.">
+                <span class="bg-number">09</span>
+                <div class="card-content">
+                    <div class="flex justify-between items-start">
+                        <div class="card-icon-wrapper"><i class="fas fa-certificate"></i></div>
+                        <span class="badge-sop text-[10px] font-bold text-gray-400 border px-2 py-1 rounded">SOP-09</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-[#052c57] mb-2 transition">Standarisasi SMK3</h3>
+                    <p class="text-xs text-gray-500 transition">ISO 45001 & CSMS Mitra.</p>
+                </div>
+            </div>
+
+            <div class="sop-card group cursor-pointer" onclick="openModal(this)"
+                 data-title="Pengamanan Aset" data-icon="fa-lock"
+                 data-desc="Mengimplementasikan Sistem Manajemen Pengamanan (SMP) untuk melindungi aset vital nasional.">
+                <span class="bg-number">10</span>
+                <div class="card-content">
+                    <div class="flex justify-between items-start">
+                        <div class="card-icon-wrapper"><i class="fas fa-lock"></i></div>
+                        <span class="badge-sop text-[10px] font-bold text-gray-400 border px-2 py-1 rounded">SOP-10</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-[#052c57] mb-2 transition">Pengamanan Aset</h3>
+                    <p class="text-xs text-gray-500 transition">Sistem Manajemen Pengamanan.</p>
+                </div>
+            </div>
+
+            <div class="sop-card group cursor-pointer" onclick="openModal(this)"
+                 data-title="Manajemen Limbah" data-icon="fa-recycle"
+                 data-desc="Mengelola limbah B3 dan menerapkan prinsip 3R (Reduce, Reuse, Recycle).">
+                <span class="bg-number">11</span>
+                <div class="card-content">
+                    <div class="flex justify-between items-start">
+                        <div class="card-icon-wrapper"><i class="fas fa-recycle"></i></div>
+                        <span class="badge-sop text-[10px] font-bold text-gray-400 border px-2 py-1 rounded">SOP-11</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-[#052c57] mb-2 transition">Manajemen Limbah</h3>
+                    <p class="text-xs text-gray-500 transition">Pengelolaan B3 & Prinsip 3R.</p>
+                </div>
+            </div>
+
+            <div class="sop-card group cursor-pointer" onclick="openModal(this)"
+                 data-title="Kontrol Emisi" data-icon="fa-cloud"
+                 data-desc="Berupaya menurunkan emisi Gas Rumah Kaca (GRK) melalui efisiensi energi.">
+                <span class="bg-number">12</span>
+                <div class="card-content">
+                    <div class="flex justify-between items-start">
+                        <div class="card-icon-wrapper"><i class="fas fa-cloud"></i></div>
+                        <span class="badge-sop text-[10px] font-bold text-gray-400 border px-2 py-1 rounded">SOP-12</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-[#052c57] mb-2 transition">Kontrol Emisi</h3>
+                    <p class="text-xs text-gray-500 transition">Pengurangan Gas Rumah Kaca.</p>
+                </div>
+            </div>
+
+            <div class="sop-card group cursor-pointer" onclick="openModal(this)"
+                 data-title="Cegah Pencemaran" data-icon="fa-leaf"
+                 data-desc="Melindungi keanekaragaman hayati dan mencegah pencemaran tanah, air, dan udara.">
+                <span class="bg-number">13</span>
+                <div class="card-content">
+                    <div class="flex justify-between items-start">
+                        <div class="card-icon-wrapper"><i class="fas fa-leaf"></i></div>
+                        <span class="badge-sop text-[10px] font-bold text-gray-400 border px-2 py-1 rounded">SOP-13</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-[#052c57] mb-2 transition">Cegah Pencemaran</h3>
+                    <p class="text-xs text-gray-500 transition">Lindungi tanah, air, udara.</p>
+                </div>
+            </div>
+
+            <div class="sop-card group cursor-pointer" onclick="openModal(this)"
+                 data-title="Pelaporan Rutin" data-icon="fa-file-contract"
+                 data-desc="Melaporkan kinerja pengelolaan K3L secara transparan kepada pemerintah.">
+                <span class="bg-number">14</span>
+                <div class="card-content">
+                    <div class="flex justify-between items-start">
+                        <div class="card-icon-wrapper"><i class="fas fa-file-contract"></i></div>
+                        <span class="badge-sop text-[10px] font-bold text-gray-400 border px-2 py-1 rounded">SOP-14</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-[#052c57] mb-2 transition">Pelaporan Rutin</h3>
+                    <p class="text-xs text-gray-500 transition">Transparansi ke Pemerintah.</p>
+                </div>
+            </div>
+
+            <div class="sop-card group cursor-pointer" onclick="openModal(this)"
+                 data-title="Tanggap Darurat" data-icon="fa-ambulance"
+                 data-desc="Memiliki prosedur tanggap darurat yang terlatih untuk pemulihan cepat (recovery).">
+                <span class="bg-number">15</span>
+                <div class="card-content">
+                    <div class="flex justify-between items-start">
+                        <div class="card-icon-wrapper"><i class="fas fa-ambulance"></i></div>
+                        <span class="badge-sop text-[10px] font-bold text-gray-400 border px-2 py-1 rounded">SOP-15</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-[#052c57] mb-2 transition">Tanggap Darurat</h3>
+                    <p class="text-xs text-gray-500 transition">Manajemen Krisis & Recovery.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="bg-white border-t border-gray-200 py-8 text-center text-gray-500 text-sm mt-8">
+        &copy; 2025 PT PLN (Persero). Corporate Safety Management System.
+    </footer>
+
+    <div id="modalOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-[#052c57]/80 backdrop-blur-sm p-4" onclick="closeModal()">
+        <div id="modalContent" class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden transform scale-95 opacity-0 transition-all duration-300" onclick="event.stopPropagation()">
+            <div class="bg-[#052c57] p-6 text-white flex justify-between items-center relative overflow-hidden">
+                <div class="absolute -right-6 -top-6 text-8xl text-white/5 font-bold pointer-events-none select-none">PLN</div>
+                <div class="flex items-center gap-4 relative z-10">
+                    <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center border border-white/20">
+                        <i id="modalIcon" class="fas fa-info text-[#FBD107] text-xl"></i>
+                    </div>
+                    <h2 id="modalTitle" class="text-xl font-bold leading-tight">Judul SOP</h2>
+                </div>
+                <button onclick="closeModal()" class="text-white/70 hover:text-white hover:bg-white/10 w-8 h-8 rounded-full transition flex items-center justify-center z-10">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="p-8">
+                <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3 border-b pb-2">Detail Kebijakan</h4>
+                <p id="modalDesc" class="text-gray-700 leading-relaxed text-lg font-light">
+                    Isi penjelasan lengkap...
+                </p>
+            </div>
+            <div class="bg-gray-50 p-4 text-center border-t border-gray-100">
+                <button onclick="closeModal()" class="bg-[#052c57] text-white px-8 py-3 rounded-xl font-bold text-sm hover:bg-blue-900 transition shadow-lg shadow-blue-900/20">
+                    Tutup Penjelasan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalContent = document.getElementById('modalContent');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+        const modalIcon = document.getElementById('modalIcon');
+
+        function openModal(card) {
+            const title = card.getAttribute('data-title');
+            const desc = card.getAttribute('data-desc');
+            const iconClass = card.getAttribute('data-icon');
+
+            modalTitle.innerText = title;
+            modalDesc.innerText = desc;
+            modalIcon.className = `fas ${iconClass} text-[#FBD107] text-xl`;
+            
+            modalOverlay.classList.remove('hidden');
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modalOverlay.classList.add('hidden');
+            }, 300);
+        }
+    </script>
+
+</body>
+</html>

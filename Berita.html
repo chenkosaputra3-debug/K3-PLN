@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sejarah PLN</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET DASAR --- */
+        body{
+            margin: 0;
+            background-color: #021a35;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden; /* Desktop default */
+        }
+
+        /* --- HEADER & NAVIGASI --- */
+        header{
+            width: 100%; max-width: 1140px; margin: auto; height: 80px;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 20px; box-sizing: border-box; position: relative; z-index: 100;
+        }
+        header .logo img { height: 40px; }
+        
+        /* Menu Desktop */
+        header nav { display: flex; gap: 30px; }
+        header nav a{
+            text-decoration: none; color: #eee; font-weight: 500; transition: 0.3s;
+        }
+        header nav a:hover, header nav a.active{ color: #FBD107; text-shadow: 0 0 10px rgba(251, 209, 7, 0.5); }
+
+        /* Tombol Hamburger (Mobile Only) */
+        .mobile-menu-btn { display: none; font-size: 24px; cursor: pointer; color: white; }
+        
+        /* Overlay Menu Mobile */
+        .mobile-nav-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: rgba(2, 26, 53, 0.98); z-index: 2000;
+            flex-direction: column; justify-content: center; align-items: center; gap: 30px;
+        }
+        .mobile-nav-overlay.active { display: flex; }
+        .mobile-nav-overlay a { font-size: 20px; color: white; text-decoration: none; font-weight: bold; text-transform: uppercase; }
+        .mobile-nav-overlay .close-btn { position: absolute; top: 30px; right: 30px; font-size: 30px; cursor: pointer; }
+
+        /* --- LOGIKA SLIDER (DESKTOP) --- */
+        :root{
+            --item1-transform: translateX(-100%) translateY(-5%) scale(1.5);
+            --item1-filter: blur(30px); --item1-zIndex: 11; --item1-opacity: 0;
+            --item2-transform: translateX(0);
+            --item2-filter: blur(0px); --item2-zIndex: 10; --item2-opacity: 1;
+            --item3-transform: translate(50%,10%) scale(0.8);
+            --item3-filter: blur(10px); --item3-zIndex: 9; --item3-opacity: 1;
+            --item4-transform: translate(90%,20%) scale(0.5);
+            --item4-filter: blur(30px); --item4-zIndex: 8; --item4-opacity: 1;
+            --item5-transform: translate(120%,30%) scale(0.3);
+            --item5-filter: blur(40px); --item5-zIndex: 7; --item5-opacity: 0;
+        }
+
+        .carousel{ position: relative; height: 800px; overflow: hidden; margin-top: -80px; }
+        .carousel .list{ position: absolute; width: 1140px; max-width: 90%; height: 80%; left: 50%; transform: translateX(-50%); }
+        
+        /* Item Style */
+        .carousel .list .item{
+            position: absolute; left: 0%; width: 70%; height: 100%;
+            font-size: 15px; transition: left 0.5s, opacity 0.5s, width 0.5s;
+        }
+        .carousel .list .item img{
+            width: 50%; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+            transition: right 1.5s; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); object-fit: cover;
+        }
+
+        /* Teks Konten (Introduce) */
+        .carousel .list .item .introduce{
+            opacity: 0; pointer-events: none; width: 400px; position: absolute; top: 50%; transform: translateY(-50%); transition: opacity 0.5s;
+        }
+        .carousel .list .item:nth-child(2) .introduce{ opacity: 1; pointer-events: auto; }
+        
+        .carousel .list .item .introduce .title{ font-size: 1.5em; font-weight: 600; color: #FBD107; letter-spacing: 2px; }
+        .carousel .list .item .introduce .topic{ font-size: 4em; font-weight: 700; line-height: 1.1; margin: 10px 0; }
+        .carousel .list .item .introduce .des{ font-size: small; color: #ccc; }
+        .carousel .list .item .introduce .seeMore{
+            margin-top: 1.2em; padding: 10px 30px; border: 1px solid #FBD107; background: transparent;
+            color: #FBD107; font-weight: bold; letter-spacing: 3px; cursor: pointer; transition: 0.3s;
+        }
+        .carousel .list .item .introduce .seeMore:hover{ background: #FBD107; color: #021a35; }
+
+        /* Posisi Item Desktop */
+        .carousel .list .item:nth-child(1){ transform: var(--item1-transform); filter: var(--item1-filter); z-index: var(--item1-zIndex); opacity: var(--item1-opacity); }
+        .carousel .list .item:nth-child(2){ transform: var(--item2-transform); filter: var(--item2-filter); z-index: var(--item2-zIndex); opacity: var(--item2-opacity); }
+        .carousel .list .item:nth-child(3){ transform: var(--item3-transform); filter: var(--item3-filter); z-index: var(--item3-zIndex); opacity: var(--item3-opacity); }
+        .carousel .list .item:nth-child(4){ transform: var(--item4-transform); filter: var(--item4-filter); z-index: var(--item4-zIndex); opacity: var(--item4-opacity); }
+        .carousel .list .item:nth-child(5){ transform: var(--item5-transform); filter: var(--item5-filter); z-index: var(--item5-zIndex); opacity: var(--item5-opacity); }
+
+        /* Animasi Teks */
+        .carousel .list .item:nth-child(2) .introduce .title,
+        .carousel .list .item:nth-child(2) .introduce .topic,
+        .carousel .list .item:nth-child(2) .introduce .des,
+        .carousel .list .item:nth-child(2) .introduce .seeMore{
+            opacity: 0; animation: showContent 0.5s 1s ease-in-out 1 forwards;
+        }
+        @keyframes showContent{ from{ transform: translateY(-30px); filter: blur(10px); } to{ transform: translateY(0); opacity: 1; filter: blur(0px); } }
+        
+        /* Tombol Navigasi Desktop */
+        .arrows{
+            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+            z-index: 100; width: 1140px; max-width: 90%; display: flex; gap: 20px; align-items: center;
+        }
+        .arrows button{
+            width: 50px; height: 50px; border-radius: 50%; border: 1px solid #fff;
+            color: #fff; background: transparent; cursor: pointer; font-size: 20px; transition: 0.3s;
+        }
+        .arrows button:hover{ background: #fff; color: #021a35; }
+
+        /* Detail View */
+        .carousel .list .item .detail{ opacity: 0; pointer-events: none; }
+        .carousel.showDetail .list .item:nth-child(2) .detail{
+            opacity: 1; width: 50%; position: absolute; right: 0; top: 50%; transform: translateY(-50%); text-align: right; pointer-events: auto;
+        }
+        .carousel.showDetail .list .item:nth-child(2) .introduce{ opacity: 0; pointer-events: none; }
+        .carousel.showDetail .list .item:nth-child(2) img{ right: 50%; width: 45%; }
+        .carousel.showDetail .list .item:nth-child(3), .carousel.showDetail .list .item:nth-child(4){ opacity: 0; pointer-events: none; }
+        
+        .carousel.showDetail .list .item:nth-child(2) .detail .title{ font-size: 3.5em; font-weight: 800; }
+        .carousel.showDetail .list .item:nth-child(2) .detail .specifications{
+            display: flex; gap: 20px; width: 100%; border-top: 1px solid #555; margin-top: 20px; justify-content: flex-end; padding-top: 20px;
+        }
+        .carousel.showDetail .list .item:nth-child(2) .detail .checkout button{
+            background: #FBD107; color: #021a35; padding: 10px 20px; font-weight: bold; border: none; cursor: pointer; margin-top: 20px;
+        }
+
+        #back{
+            position: absolute; z-index: 100; bottom: 5%; left: 50%; transform: translateX(-50%);
+            border: none; background: transparent; color: #FBD107; font-weight: bold; cursor: pointer;
+            opacity: 0; pointer-events: none; transition: 0.5s; letter-spacing: 2px;
+        }
+        .carousel.showDetail #back{ opacity: 1; pointer-events: auto; }
+        .carousel.showDetail .arrows{ opacity: 0; pointer-events: none; }
+
+        /* =========================================
+           RESPONSIVE MOBILE (HP) - FIX TOMBOL HILANG
+           ========================================= */
+        @media screen and (max-width: 768px){
+            /* Navbar HP */
+            header nav { display: none; }
+            .mobile-menu-btn { display: block; }
+
+            /* Slider Layout HP */
+            .carousel{ height: 100vh; overflow: hidden; }
+            .carousel .list .item{ width: 100%; height: 100%; left: 0; top: 0; opacity: 0; pointer-events: none; }
+            .carousel .list .item:nth-child(2){ opacity: 1; pointer-events: auto; z-index: 1; transform: none; filter: none; }
+            
+            /* Gambar di Atas */
+            .carousel .list .item img{
+                width: 100%; height: 50%; top: 0; right: 0; transform: none; border-radius: 0 0 30px 30px;
+            }
+
+            /* Teks di Bawah Gambar */
+            .carousel .list .item:nth-child(2) .introduce{
+                width: 90%; top: 55%; left: 50%; transform: translateX(-50%);
+                text-align: center; bottom: auto;
+            }
+            .carousel .list .item .introduce .title{ font-size: 1.2em; margin-bottom: 5px; }
+            .carousel .list .item .introduce .topic{ font-size: 2.5em; margin: 5px 0; }
+            .carousel .list .item .introduce .des{ font-size: 0.9em; height: auto; margin-bottom: 15px; }
+            .carousel .list .item .introduce .seeMore{ padding: 8px 20px; font-size: 0.9em; }
+
+            /* Detail View Full Screen HP */
+            .carousel.showDetail .list .item:nth-child(2) img{ height: 30%; width: 100%; right: 0; border-radius: 0; }
+            .carousel.showDetail .list .item:nth-child(2) .detail{
+                width: 100%; height: 70%; top: auto; bottom: 0; right: 0; transform: none;
+                background: #021a35; padding: 20px; box-sizing: border-box; text-align: left; overflow-y: auto;
+            }
+            .carousel.showDetail .list .item:nth-child(2) .detail .specifications{ justify-content: flex-start; }
+
+            /* --- PERBAIKAN TOMBOL GANTI (ARROWS) --- */
+            .arrows {
+                position: fixed; /* Agar selalu di layar */
+                bottom: 20px; /* Jarak dari bawah */
+                left: 0;
+                width: 100%;
+                justify-content: center; /* Tengah */
+                gap: 40px; /* Jarak antar tombol */
+                z-index: 1000; /* Paling atas */
+                transform: none; /* Reset transform */
+                padding: 0;
+            }
+
+            .arrows button {
+                width: 60px; height: 60px; /* Tombol lebih besar */
+                background: rgba(251, 209, 7, 0.2); /* Kuning transparan */
+                border: 2px solid #FBD107;
+                color: #FBD107;
+                font-size: 24px;
+                display: flex; justify-content: center; align-items: center;
+            }
+            
+            .arrows button:active {
+                background: #FBD107;
+                color: #000;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <div class="logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Logo_PLN.svg" alt="Logo PLN">
+        </div>
+        
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="profil.html">Profil</a>
+            <a href="sop.html">15 SOP</a>
+            <a href="berita.html" class="active">Sejarah</a>
+            <a href="tim.html">Tim Kami</a>
+        </nav>
+
+        <div class="mobile-menu-btn" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <div class="mobile-nav-overlay" id="mobileNav">
+        <div class="close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></div>
+        <a href="index.html">Beranda</a>
+        <a href="profil.html">Profil</a>
+        <a href="sop.html">15 SOP</a>
+        <a href="berita.html" style="color: #FBD107;">Sejarah</a>
+        <a href="tim.html">Tim Kami</a>
+    </div>
+    
+    <div class="carousel">
+        <div class="list">
+            
+            <div class="item">
+                <img src="Kolonial.jpg" alt="Era Kolonial">
+                <div class="introduce">
+                    <div class="title">AWAL MULA</div>
+                    <div class="topic">Era Kolonial</div>
+                    <div class="des">Sejarah kelistrikan di Indonesia dimulai pada akhir abad ke-19. Perusahaan Belanda mendirikan pembangkit listrik pertama.</div>
+                    <button class="seeMore">LIHAT DETAIL <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <div class="detail">
+                    <div class="title">Era Kolonial</div>
+                    <div class="des">Pada masa ini, kelistrikan dikelola oleh perusahaan swasta Belanda seperti N.V. NIGM.</div>
+                    <div class="specifications">
+                        <div><p>Tahun</p><p>1897</p></div>
+                        <div><p>Lokasi</p><p>Batavia</p></div>
+                        <div><p>Teknologi</p><p>Uap</p></div>
+                    </div>
+                    <div class="checkout"><button>TUTUP</button></div>
+                </div>
+            </div>
+
+            <div class="item">
+                <img src="Soekarno.jpg" alt="Hari Listrik">
+                <div class="introduce">
+                    <div class="title">KEMERDEKAAN</div>
+                    <div class="topic">Hari Listrik</div>
+                    <div class="des">Momentum bersejarah di mana pemuda Indonesia mengambil alih perusahaan listrik dari tangan penjajah pada 27 Oktober 1945.</div>
+                    <button class="seeMore">LIHAT DETAIL <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <div class="detail">
+                    <div class="title">27 Oktober 1945</div>
+                    <div class="des">Diperingati sebagai Hari Listrik Nasional. Presiden Soekarno membentuk Jawatan Listrik dan Gas.</div>
+                    <div class="specifications">
+                        <div><p>Tanggal</p><p>27 Okt</p></div>
+                        <div><p>Tokoh</p><p>Soekarno</p></div>
+                        <div><p>Status</p><p>Jawatan</p></div>
+                    </div>
+                    <div class="checkout"><button>TUTUP</button></div>
+                </div>
+            </div>
+
+            <div class="item">
+                <img src="PowerGrid.jpg" alt="Transformasi">
+                <div class="introduce">
+                    <div class="title">TRANSFORMASI</div>
+                    <div class="topic">Perseroan</div>
+                    <div class="des">Perubahan status menjadi PT PLN (Persero) pada tahun 1994 memberikan fleksibilitas untuk melistriki seluruh pelosok.</div>
+                    <button class="seeMore">LIHAT DETAIL <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <div class="detail">
+                    <div class="title">Menjadi Persero</div>
+                    <div class="des">Status Persero menuntut PLN untuk lebih profesional dan mandiri dalam menyediakan tenaga listrik bagi kepentingan umum.</div>
+                    <div class="specifications">
+                        <div><p>Tahun</p><p>1994</p></div>
+                        <div><p>Cakupan</p><p>Nasional</p></div>
+                        <div><p>Fokus</p><p>Pelayanan</p></div>
+                    </div>
+                    <div class="checkout"><button>TUTUP</button></div>
+                </div>
+            </div>
+
+            <div class="item">
+                <img src="GreenSolar.jpg" alt="Masa Depan">
+                <div class="introduce">
+                    <div class="title">MASA DEPAN</div>
+                    <div class="topic">Green Energy</div>
+                    <div class="des">PLN berkomitmen memimpin transisi energi menuju Energi Baru Terbarukan (EBT) dengan target Net Zero Emission 2060.</div>
+                    <button class="seeMore">LIHAT DETAIL <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <div class="detail">
+                    <div class="title">Net Zero 2060</div>
+                    <div class="des">Transformasi hijau menjadi pilar utama. Pengembangan PLTS, PLTB, dan energi ramah lingkungan terus digenjot.</div>
+                    <div class="specifications">
+                        <div><p>Target</p><p>2060</p></div>
+                        <div><p>Jenis</p><p>EBT</p></div>
+                        <div><p>Inovasi</p><p>Smart Grid</p></div>
+                    </div>
+                    <div class="checkout"><button>TUTUP</button></div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="arrows">
+            <button id="prev"><i class="fas fa-chevron-left"></i></button>
+            <button id="next"><i class="fas fa-chevron-right"></i></button>
+            <button id="back" style="display: none;">KEMBALI</button>
+        </div>
+    </div>
+
+    <script>
+        let nextButton = document.getElementById('next');
+        let prevButton = document.getElementById('prev');
+        let carousel = document.querySelector('.carousel');
+        let listHTML = document.querySelector('.carousel .list');
+        let seeMoreButtons = document.querySelectorAll('.seeMore');
+        let backButton = document.getElementById('back');
+        let closeButtons = document.querySelectorAll('.checkout button');
+
+        // Logic Slider
+        nextButton.onclick = function(){
+            showSlider('next');
+        }
+        prevButton.onclick = function(){
+            showSlider('prev');
+        }
+        
+        let unAcceppClick;
+        const showSlider = (type) => {
+            nextButton.style.pointerEvents = 'none';
+            prevButton.style.pointerEvents = 'none';
+
+            carousel.classList.remove('next', 'prev');
+            let items = document.querySelectorAll('.carousel .list .item');
+            if(type === 'next'){
+                listHTML.appendChild(items[0]);
+                carousel.classList.add('next');
+            }else{
+                listHTML.prepend(items[items.length - 1]);
+                carousel.classList.add('prev');
+            }
+            clearTimeout(unAcceppClick);
+            unAcceppClick = setTimeout(()=>{
+                nextButton.style.pointerEvents = 'auto';
+                prevButton.style.pointerEvents = 'auto';
+            }, 1000)
+        }
+
+        // Logic Detail
+        seeMoreButtons.forEach((button) => {
+            button.onclick = function(){
+                carousel.classList.remove('next', 'prev');
+                carousel.classList.add('showDetail');
+                document.querySelector('.arrows').style.display = 'none'; // Sembunyikan arrow saat detail
+                backButton.style.display = 'block';
+            }
+        });
+
+        // Close Detail Function
+        function closeDetail() {
+            carousel.classList.remove('showDetail');
+            document.querySelector('.arrows').style.display = 'flex'; // Munculkan arrow lagi
+            backButton.style.display = 'none';
+        }
+
+        backButton.onclick = closeDetail;
+        closeButtons.forEach((btn) => {
+            btn.onclick = closeDetail;
+        });
+
+        // Mobile Menu
+        function toggleMenu() {
+            document.getElementById('mobileNav').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLN - Corporate Safety</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. RESET & DASAR --- */
+        * { box-sizing: border-box; }
+        body {
+            background-color: #0b1a30;
+            color: #ddd;
+            font-family: 'Inter', sans-serif;
+            margin: 0; padding: 0;
+            overflow: hidden; /* Mencegah scroll default */
+        }
+
+        /* --- 2. CONTAINER UTAMA --- */
+        .container {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%; height: 100vh;
+            background: #0b1a30;
+            /* Background Image Global */
+            background-image: linear-gradient(rgba(5, 20, 40, 0.8), rgba(5, 20, 40, 0.8)), url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+
+        /* --- 3. NAVBAR (HEADER) --- */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 50px;
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-area { display: flex; align-items: center; text-decoration: none; color: #ffcc00; font-weight: 800; font-size: 1.2rem; }
+        .logo-area img { height: 40px; margin-right: 10px; }
+
+        .nav-desktop { display: flex; align-items: center; gap: 30px; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a {
+            text-decoration: none; color: rgba(255, 255, 255, 0.9);
+            font-size: 13px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 1px; transition: 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: #FBD107; }
+
+        .cta-btn {
+            background-color: #FBD107; color: #000; padding: 10px 25px;
+            border-radius: 50px; text-decoration: none; font-weight: 700;
+            font-size: 13px; transition: 0.3s; white-space: nowrap;
+        }
+        .cta-btn:hover { background-color: #fff; transform: translateY(-2px); }
+
+        /* Menu Mobile */
+        .menu-toggle { display: none; color: white; font-size: 24px; cursor: pointer; }
+        .mobile-menu {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: rgba(11, 26, 48, 0.98); z-index: 2000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            gap: 30px; transform: translateY(-100%); transition: 0.4s ease-in-out;
+        }
+        .mobile-menu.active { transform: translateY(0); }
+        .mobile-menu a { color: white; font-size: 1.2rem; font-weight: bold; text-decoration: none; text-transform: uppercase; }
+        .mobile-menu .close-btn { position: absolute; top: 30px; right: 30px; font-size: 2rem; cursor: pointer; color: #FBD107; }
+
+        /* --- 4. SLIDER LOGIC HALUS (CINEMATIC) --- */
+        #slide { position: relative; width: 100%; height: 100%; }
+        #slide .item { 
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+            display: none; 
+        }
+        #slide .item:nth-child(1), #slide .item:nth-child(2) { display: block; }
+
+        /* GAYA GAMBAR (KARTU) */
+        #slide .item .image {
+            position: absolute; top: 50%; left: 50%; 
+            transform: translate(-50%, -50%);
+            width: 600px; height: 400px;
+            z-index: 2; 
+            
+            /* EFEK HALUS CUBIC BEZIER */
+            transition: all 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+            
+            border-radius: 20px; 
+            box-shadow: 0 30px 50px rgba(0,0,0,0.5);
+            overflow: hidden;
+            backface-visibility: hidden; /* Biar gak kedip */
+        }
+        #slide .item .image img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Logic Posisi Gambar */
+        /* Slide Belakang (Hilang) */
+        #slide .item:nth-child(1) .image { 
+            opacity: 0; 
+            transform: translate(-50%, -50%) scale(0.2); 
+            filter: blur(20px); /* Efek Blur saat hilang */
+        }
+        /* Slide Depan (Muncul) */
+        #slide .item:nth-child(2) .image { 
+            opacity: 1; 
+            transform: translate(-50%, -50%) scale(1); 
+            filter: blur(0);
+            z-index: 3;
+        }
+
+        /* KONTEN TEKS */
+        .content { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+
+        .content .left {
+            position: absolute; left: 50%; top: 50%; transform: translateY(-50%);
+            max-width: 400px; pointer-events: auto; display: none; text-align: left;
+        }
+        .content .left h1 { font-size: 4rem; font-weight: 800; margin: 0; line-height: 0.9; color: #fff; text-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .content .left .des { margin-top: 20px; font-size: 1rem; line-height: 1.6; color: rgba(255,255,255,0.9); margin-bottom: 30px; }
+        
+        .content .left button {
+            padding: 15px 40px; border: none; background: #FBD107; color: #000;
+            font-weight: bold; border-radius: 50px; cursor: pointer;
+            transition: 0.3s; display: inline-flex; align-items: center; gap: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3); font-size: 1rem; white-space: nowrap;
+        }
+        .content .left button:hover { background: #fff; transform: scale(1.05); }
+
+        .content .right {
+            position: absolute; right: 10%; top: 50%; transform: translateY(-50%);
+            text-align: right; pointer-events: auto; display: none;
+        }
+        .content .right h2 { font-size: 2.5rem; color: #FBD107; margin-bottom: 20px; margin-top: 0;}
+        .content .right ul { list-style: none; padding: 0; }
+        .content .right li { margin-bottom: 25px; position: relative; }
+        .content .right li p:first-child { font-size: 1.2rem; font-weight: 700; margin: 0; color: #fff; }
+        .content .right li p:last-child { font-size: 0.9rem; color: rgba(255,255,255,0.8); margin: 5px 0 0 0; }
+        .content .right li::after { content: ''; position: absolute; right: -25px; top: 8px; width: 10px; height: 10px; background: #FBD107; border-radius: 50%; box-shadow: 0 0 10px #FBD107; }
+
+        /* ANIMASI TEKS HALUS */
+        @keyframes showContent { 
+            0% { opacity: 0; transform: translateY(100px); filter: blur(30px); } 
+            100% { opacity: 1; transform: translateY(-50%); filter: blur(0); } 
+        }
+        @keyframes hideContent { 
+            0% { opacity: 1; transform: translateY(-50%); filter: blur(0); } 
+            100% { opacity: 0; transform: translateY(-150px); filter: blur(30px); } 
+        }
+
+        #slide .item:nth-child(2) .left, #slide .item:nth-child(2) .right { display: block; animation: showContent 1s ease-in-out 1 forwards 0.4s; }
+        #slide .item:nth-child(1) .left, #slide .item:nth-child(1) .right { display: block; animation: hideContent 0.5s ease-in-out 1 forwards; }
+
+        /* TOMBOL NAVIGASI (GAP 200PX) */
+        .directional {
+            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 10;
+            display: flex; gap: 200px; /* JARAK TOMBOL SESUAI PERMINTAAN JENDRAL */
+        }
+        .directional button {
+            width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(0,0,0,0.3); color: #fff; cursor: pointer; transition: 0.3s; font-size: 1.2rem;
+        }
+        .directional button:hover { background: #FBD107; color: #000; border-color: #FBD107; }
+
+        /* =========================================
+           5. MOBILE RESPONSIVE (HP) - FINAL FIX
+           ========================================= */
+        @media screen and (max-width: 768px) {
+            nav { padding: 15px 20px; background: rgba(11, 26, 48, 0.95); }
+            .nav-desktop { display: none; }
+            .menu-toggle { display: block; }
+            
+            /* Gambar Naik ke Atas & Lebih Kecil */
+            #slide .item .image {
+                width: 85%; height: 200px; 
+                top: 20%; left: 50%;
+                transform: translate(-50%, -50%); 
+                border-radius: 15px;
+                transition: all 0.8s ease-in-out; /* Reset transisi HP */
+            }
+
+            /* Teks & Tombol */
+            .content .left {
+                left: 50%; top: 50%; 
+                transform: translate(-50%, 0);
+                width: 90%; text-align: center;
+                display: flex; flex-direction: column; align-items: center;
+            }
+            
+            .content .left h1 { font-size: 2rem; margin-bottom: 10px; margin-top: 20px; }
+            .content .left .des { font-size: 0.9rem; margin-bottom: 20px; width: 100%; }
+            
+            /* Tombol Full Lebar & Aman dari Bawah */
+            .content .left button { 
+                padding: 12px 0; width: 100%; max-width: 300px;
+                font-size: 1rem; justify-content: center; 
+                margin-bottom: 50px; 
+            }
+            
+            .content .right { display: none !important; }
+
+            /* Gap Tombol di HP dikurangi biar gak hilang */
+            .directional { gap: 100px; bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <nav>
+            <a href="index.html" class="logo-area">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Logo_PLN.svg" alt="Logo PLN">
+                PLN GROUP
+            </a>
+            <div class="nav-desktop">
+                <div class="nav-links">
+                    <a href="index.html" class="active">Beranda</a>
+                    <a href="profil.html">Profil</a>
+                    <a href="Sop.html">15 SOP</a>
+                    <a href="Berita.html">Sejarah</a>
+                    <a href="tim.html">Tim Kami</a>
+                </div>
+                <a href="Lapor.html" class="cta-btn">Lapor Bahaya</a>
+            </div>
+            <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+        </nav>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></div>
+            <a href="index.html" style="color:#FBD107;">Beranda</a>
+            <a href="profil.html">Profil</a>
+            <a href="Sop.html">15 SOP</a>
+            <a href="Berita.html">Sejarah</a>
+            <a href="tim.html">Tim Kami</a>
+            <a href="Lapor.html" style="background:#FBD107; color:black; padding:10px 30px; border-radius:50px; font-size:1rem;">Lapor Bahaya</a>
+        </div>
+
+        <div id="slide">
+            
+            <div class="item">
+                <div class="image">
+                    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80" alt="Safety">
+                </div>
+                <div class="content">
+                    <div class="left">
+                        <h1>SAFETY<br><span style="color:#FBD107">FIRST</span></h1>
+                        <div class="des">Mengutamakan keselamatan kerja. Jiwa manusia adalah aset terbesar kami.</div>
+                        <button onclick="window.location.href='Sop.html'">Lihat SOP K3 <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <div class="right">
+                        <h2>KOMITMEN K3</h2>
+                        <ul>
+                            <li><p>Zero Accident</p><p>Target Utama</p></li>
+                            <li><p>APD Lengkap</p><p>Standar Wajib</p></li>
+                            <li><p>ISO 45001</p><p>Sertifikasi</p></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="image">
+                    <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=800&q=80" alt="Green">
+                </div>
+                <div class="content">
+                    <div class="left">
+                        <h1>GREEN<br><span style="color:#FBD107">ENERGY</span></h1>
+                        <div class="des">Transisi Energi Baru Terbarukan demi masa depan bumi.</div>
+                        <button onclick="window.location.href='profil.html'">Proyek Kami <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <div class="right">
+                        <h2>SUSTAINABILITY</h2>
+                        <ul>
+                            <li><p>Net Zero 2060</p><p>Target Panjang</p></li>
+                            <li><p>EBT Mix 23%</p><p>Target 2025</p></li>
+                            <li><p>Solar Panel</p><p>Atap Gedung</p></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="image">
+                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80" alt="Mobile">
+                </div>
+                <div class="content">
+                    <div class="left">
+                        <h1>PLN<br><span style="color:#FBD107">MOBILE</span></h1>
+                        <div class="des">Semua makin mudah dalam genggaman. Listrik 24 jam nonstop.</div>
+                        <button onclick="window.location.href='https://play.google.com/store/apps/details?id=com.icon.pln123'">Download App <i class="fas fa-download"></i></button>
+                    </div>
+                    <div class="right">
+                        <h2>DIGITALISASI</h2>
+                        <ul>
+                            <li><p>+50 Juta User</p><p>Pengguna Aktif</p></li>
+                            <li><p>Rating 4.9</p><p>Kepuasan</p></li>
+                            <li><p>Real-time</p><p>Tracking</p></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="directional">
+            <button id="prev"><i class="fa-solid fa-angle-left"></i></button>
+            <button id="next"><i class="fa-solid fa-angle-right"></i></button>
+        </div>
+    </div>
+    
+    <script>
+        function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('active'); }
+
+        document.getElementById('next').onclick = function(){
+            let lists = document.querySelectorAll('.item');
+            document.getElementById('slide').appendChild(lists[0]);
+        }
+        
+        document.getElementById('prev').onclick = function(){
+            let lists = document.querySelectorAll('.item');
+            document.getElementById('slide').prepend(lists[lists.length - 1]);
+        }
+    </script>
+</body>
+</html>

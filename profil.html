@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Perusahaan - PLN Corporate Safety</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #052c57; overflow-x: hidden; }
+        
+        .text-pln-yellow { color: #FBD107; }
+
+        /* --- HEADER ATAS --- */
+        .header-simple {
+            position: relative;
+            background-color: #052c57;
+            background: radial-gradient(circle at center top, #1e5799 0%, #052c57 80%);
+            padding-top: 150px;
+            padding-bottom: 80px;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* --- AREA 3D DENGAN BACKGROUND FOTO --- */
+        .scroll-trigger-area {
+            height: 400vh;
+            position: relative;
+            background: 
+                linear-gradient(to bottom, rgba(5, 44, 87, 0.95), rgba(5, 44, 87, 0.8), rgba(5, 44, 87, 0.95)),
+                url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .scroll-trigger-area::before {
+            content: '';
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Responsive Fix untuk Glow di HP */
+        @media (max-width: 768px) {
+            .scroll-trigger-area::before {
+                width: 300px; height: 300px;
+            }
+        }
+
+        .sticky-wrapper {
+            position: sticky;
+            top: 0;
+            height: 100vh; 
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        /* --- TEXT OVERLAY --- */
+        .text-overlay {
+            position: absolute;
+            top: 50%;
+            left: 10%; 
+            transform: translateY(-50%);
+            width: 380px;
+            opacity: 0;
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            z-index: 10;
+            background: rgba(5, 44, 87, 0.7); 
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-left: 5px solid #FBD107;
+            padding: 30px;
+            border-radius: 0 15px 15px 0;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            color: white;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .text-overlay.active {
+            opacity: 1;
+            transform: translateY(-50%) translateY(0);
+        }
+
+        /* --- RESPONSIVE UNTUK TEXT OVERLAY DI HP --- */
+        @media (max-width: 768px) {
+            .text-overlay {
+                width: 90%; /* Lebar hampir penuh */
+                left: 5%; /* Tengah */
+                top: auto;
+                bottom: 10%; /* Taruh di bawah agar tidak menutupi model */
+                transform: translateY(20px); /* Posisi awal */
+                padding: 20px;
+                border-left: none; /* Hapus border kiri */
+                border-bottom: 5px solid #FBD107; /* Ganti border bawah */
+                border-radius: 15px;
+                text-align: center;
+            }
+            .text-overlay.active {
+                transform: translateY(0);
+            }
+            /* Reset style khusus untuk text2 (kanan) agar sama di HP */
+            #text2 {
+                left: 5% !important;
+                right: auto !important;
+                text-align: center !important;
+                border-right: none !important;
+                border-radius: 15px !important;
+                border-bottom: 5px solid #FBD107 !important;
+            }
+        }
+
+        /* --- NAVBAR STYLE --- */
+        .nav-link {
+            position: relative;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 13px;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #FBD107;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .active-link {
+            color: #FBD107;
+        }
+        .active-link::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu Panel */
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+            transform: translateY(-100%);
+        }
+        #mobile-menu.open {
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav class="absolute top-0 w-full z-50 px-4 py-6 md:px-8 md:py-8">
+        <div class="max-w-7xl mx-auto flex justify-between items-center relative z-50">
+            
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Logo_PLN.svg" class="h-8 md:h-10 drop-shadow-lg" alt="Logo PLN">
+            </a>
+
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+
+            <div class="hidden md:flex items-center gap-10">
+                <div class="flex space-x-8 text-white/90">
+                    <a href="index.html" class="nav-link hover:text-[#FBD107] transition">Beranda</a>
+                    <a href="profil.html" class="nav-link active-link">Profil</a>
+                    <a href="sop.html" class="nav-link hover:text-[#FBD107] transition">15 SOP</a>
+                    <a href="berita.html" class="nav-link hover:text-[#FBD107] transition">Sejarah</a>
+                    <a href="tim.html" class="nav-link hover:text-[#FBD107] transition">Tim Kami</a>
+                </div>
+                <a href="lapor.html" class="bg-[#FBD107] text-black px-6 py-2 rounded-full font-bold text-sm hover:bg-white transition shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    Lapor Bahaya
+                </a>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="fixed top-0 left-0 w-full h-screen bg-[#052c57] flex flex-col items-center justify-center space-y-8 z-40 md:hidden">
+            <button id="close-btn" class="absolute top-6 right-6 text-white text-3xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <a href="index.html" class="text-white text-xl font-bold uppercase tracking-widest hover:text-[#FBD107]">Beranda</a>
+            <a href="profil.html" class="text-[#FBD107] text-xl font-bold uppercase tracking-widest">Profil</a>
+            <a href="sop.html" class="text-white text-xl font-bold uppercase tracking-widest hover:text-[#FBD107]">15 SOP</a>
+            <a href="berita.html" class="text-white text-xl font-bold uppercase tracking-widest hover:text-[#FBD107]">Sejarah</a>
+            <a href="tim.html" class="text-white text-xl font-bold uppercase tracking-widest hover:text-[#FBD107]">Tim Kami</a>
+            <a href="lapor.html" class="bg-[#FBD107] text-black px-8 py-3 rounded-full font-bold text-lg">Lapor Bahaya</a>
+        </div>
+    </nav>
+
+    <div class="header-simple">
+        <div class="max-w-4xl mx-auto px-4 relative z-10">
+            <div class="inline-block px-4 py-1 mb-4 rounded-full bg-white/10 border border-white/20 text-blue-200 text-xs font-bold tracking-widest uppercase backdrop-blur-sm">
+                PT PLN (Persero)
+            </div>
+            <h1 class="text-3xl md:text-5xl font-extrabold mb-6 tracking-tight text-white drop-shadow-lg leading-tight">
+                Jantung Energi <br> Nusantara
+            </h1>
+            <p class="text-blue-100 text-base md:text-lg font-light leading-relaxed max-w-2xl mx-auto">
+                Scroll ke bawah untuk melihat infrastruktur kelistrikan kami secara detail.
+            </p>
+            <div class="mt-8 animate-bounce text-white/50">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-trigger-area" id="triggerArea">
+        
+        <div class="sticky-wrapper">
+            
+            <model-viewer 
+                id="pln-model"
+                src="tower.glb" 
+                alt="Infrastruktur PLN"
+                loading="eager"
+                disable-zoom
+                disable-pan
+                camera-controls="false"
+                shadow-intensity="1" 
+                environment-image="neutral"
+                scale="5 5 5"
+                camera-orbit="20deg 80deg 100%"
+                field-of-view="25deg"
+                style="width: 100%; height: 80vh;">
+            </model-viewer>
+
+            <div class="text-overlay" id="text1">
+                <div class="text-[#FBD107] font-bold text-xs md:text-sm tracking-widest mb-2">INFRASTRUKTUR</div>
+                <h2 class="text-2xl md:text-3xl font-bold text-white mb-2 md:mb-3">SUTET 500 kV</h2>
+                <p class="text-gray-200 text-xs md:text-sm leading-relaxed">
+                    Jaringan transmisi tegangan ekstra tinggi yang menjadi tulang punggung kelistrikan Jawa-Bali, melintasi ribuan kilometer.
+                </p>
+            </div>
+
+            <div class="text-overlay" id="text2" style="left: auto; right: 10%; text-align: right; border-left: none; border-right: 5px solid #FBD107; border-radius: 15px 0 0 15px;">
+                <div class="text-[#FBD107] font-bold text-xs md:text-sm tracking-widest mb-2">KEANDALAN</div>
+                <h2 class="text-2xl md:text-3xl font-bold text-white mb-2 md:mb-3">Konstruksi Kokoh</h2>
+                <p class="text-gray-200 text-xs md:text-sm leading-relaxed">
+                    Dirancang tahan gempa dan cuaca ekstrem, memastikan pasokan listrik terus mengalir tanpa henti ke seluruh pelosok negeri.
+                </p>
+            </div>
+
+            <div class="text-overlay" id="text3">
+                <div class="text-[#FBD107] font-bold text-xs md:text-sm tracking-widest mb-2">MASA DEPAN</div>
+                <h2 class="text-2xl md:text-3xl font-bold text-green-400 mb-2 md:mb-3">Green Grid</h2>
+                <p class="text-gray-200 text-xs md:text-sm leading-relaxed">
+                    Siap mendukung transisi energi hijau dengan interkoneksi cerdas (Smart Grid) menuju Net Zero Emission 2060.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="py-20 bg-[#052c57] text-white text-center relative z-20 border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold mb-8 md:mb-12">Melayani Negeri Sepenuh Hati</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 text-center">
+                <div class="p-4 md:p-6 border border-white/10 bg-white/5 rounded-xl hover:bg-blue-900/30 transition group backdrop-blur-sm">
+                    <i class="fas fa-users text-3xl md:text-4xl text-[#FBD107] mb-3 md:mb-4 group-hover:scale-110 transition"></i>
+                    <h3 class="text-xl md:text-3xl font-bold">85 Juta+</h3>
+                    <p class="text-xs md:text-sm opacity-60 mt-2">Pelanggan</p>
+                </div>
+                <div class="p-4 md:p-6 border border-white/10 bg-white/5 rounded-xl hover:bg-blue-900/30 transition group backdrop-blur-sm">
+                    <i class="fas fa-bolt text-3xl md:text-4xl text-[#FBD107] mb-3 md:mb-4 group-hover:scale-110 transition"></i>
+                    <h3 class="text-xl md:text-3xl font-bold">69 GW</h3>
+                    <p class="text-xs md:text-sm opacity-60 mt-2">Kapasitas</p>
+                </div>
+                <div class="p-4 md:p-6 border border-white/10 bg-white/5 rounded-xl hover:bg-blue-900/30 transition group backdrop-blur-sm">
+                    <i class="fas fa-network-wired text-3xl md:text-4xl text-[#FBD107] mb-3 md:mb-4 group-hover:scale-110 transition"></i>
+                    <h3 class="text-xl md:text-3xl font-bold">70k km</h3>
+                    <p class="text-xs md:text-sm opacity-60 mt-2">Transmisi</p>
+                </div>
+                <div class="p-4 md:p-6 border border-white/10 bg-white/5 rounded-xl hover:bg-blue-900/30 transition group backdrop-blur-sm">
+                    <i class="fas fa-leaf text-3xl md:text-4xl text-green-400 mb-3 md:mb-4 group-hover:scale-110 transition"></i>
+                    <h3 class="text-xl md:text-3xl font-bold">12.6%</h3>
+                    <p class="text-xs md:text-sm opacity-60 mt-2">EBT Mix</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-[#042345] border-t border-white/10 py-8 text-center text-gray-400 text-sm">
+        &copy; 2025 PT PLN (Persero). Corporate Safety Management System.
+    </footer>
+
+    <script>
+        // SCRIPT NAVIGASI MOBILE
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+        });
+
+        // SCRIPT SCROLL 3D
+        const container = document.getElementById('triggerArea');
+        const model = document.getElementById('pln-model');
+        const text1 = document.getElementById('text1');
+        const text2 = document.getElementById('text2');
+        const text3 = document.getElementById('text3');
+
+        const updateOnScroll = () => {
+            if (!container || !model) return;
+
+            const rect = container.getBoundingClientRect();
+            const viewHeight = window.innerHeight;
+            
+            let scrollProgress = -rect.top / (rect.height - viewHeight);
+            scrollProgress = Math.max(0, Math.min(1, scrollProgress));
+
+            // Rotasi Kamera
+            const theta = (scrollProgress * 360) + 20; 
+            const phi = 80 - (Math.sin(scrollProgress * Math.PI) * 5);
+            
+            model.cameraOrbit = `${theta}deg ${phi}deg 100%`;
+
+            // Text Trigger Logic
+            text1.classList.remove('active');
+            text2.classList.remove('active');
+            text3.classList.remove('active');
+
+            if (scrollProgress > 0.1 && scrollProgress < 0.35) {
+                text1.classList.add('active');
+            } else if (scrollProgress > 0.45 && scrollProgress < 0.65) {
+                text2.classList.add('active');
+            } else if (scrollProgress > 0.75 && scrollProgress < 0.95) {
+                text3.classList.add('active');
+            }
+        };
+
+        window.addEventListener('scroll', updateOnScroll);
+        window.addEventListener('resize', updateOnScroll);
+    </script>
+
+</body>
+</html>
